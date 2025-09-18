@@ -1,0 +1,68 @@
+[
+    {
+        "nome": "João da Silva",
+        "idade": 30,
+        "email": "joao.silva@example.com",
+        "enderecos": [
+            {   
+                "tipo": "residencial",
+                "rua": "Rua das Flores",
+                "numero": 123,
+                "cidade": "São Paulo",
+                "estado": "SP",
+                "cep": "01001-000"
+            },
+            {
+                "tipo": "comercial",
+                "rua": "Avenida Central",
+                "numero": 456,
+                "cidade": "São Paulo",
+                "estado": "SP",
+                "cep": "01002-000"
+            }
+        ],
+        "telefones": [
+            {
+                "tipo": "celular",
+                "numero": "+55 11 91234-5678"
+            },
+            {
+                "tipo": "fixo",
+                "numero": "+55 11 1234-5678"
+            }
+        ]
+    },
+    {
+        "nome": "João da Silva",
+        "idade": 28,
+        "email": "maria.oliveira@example.com",
+        "enderecos": [
+            {
+                "tipo": "residencial",
+                "rua": "Rua dos Pinheiros",
+                "numero": 789,
+                "cidade": "Rio de Janeiro",
+                "estado": "RJ",
+                "cep": "20001-000"
+            },
+            {
+                "tipo": "comercial",
+                "rua": "Avenida Atlântica",
+                "numero": 1011,
+                "cidade": "Rio de Janeiro",
+                "estado": "RJ",
+                "cep": "20002-000"
+            }
+        ],
+        "telefones": [
+            {
+                "tipo": "celular",
+                "numero": "+55 21 91234-5678"
+            },
+            {
+                "tipo": "fixo",
+                "numero": "+55 21 1234-5678"
+            }
+        ]
+    }
+]

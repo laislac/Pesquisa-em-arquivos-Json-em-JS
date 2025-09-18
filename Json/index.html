@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leitura de JSON em JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        let usuarios = []
+        // Função para ler o arquivo JSON
+        async function lerJSON() {
+            try {
+                const response = await fetch('usuarios.json');
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar o arquivo JSON: ' + response.statusText);
+                }
+                const data = await response.json();
+                usuarios = data;
+
+
+            }catch (error) {
+                console.error('Erro ao ler o arquivo JSON:', error);
+            }
+        }
+        //função que recebe os dados do formulario
+        function receberInfos(event) {
+            event.preventDefault();//pa nao recarregar
+            //recebe os dados dentro do parametro numa função, ou seja os valores ja vem alterado pela função
+            let nome  = retornaNormalize(document.getElementById("nome").value);
+            let idade = retornaNormalize(document.getElementById("idade").value);
+            let email = retornaNormalize(document.getElementById("email").value);
+
+            //filtra os resultados dentro do filter()que é basicamente um loop, aí ele meio que faz um if e compara com o array
+            let resultados = usuarios.filter(usuario =>{
+                //repara que o array ta como parametro de uma função, ou seja ele tambem é alterado pela função
+                let cNome = nome ? retornaNormalize(usuario.nome).includes(nome): true;
+                let cIdade = idade ? usuario.idade == idade: true;
+                let cEmail = email ? retornaNormalize(usuario.email).includes(email): true;
+                return cNome && cIdade && cEmail;
+            });
+
+                //chama a função que exibi resultados, com o parametro filtrado
+                exibirResultados(resultados);
+         }
+
+        //função qeu retorna sem acento, e tudo maiusculo
+        function  retornaNormalize(x){
+            b=x.toUpperCase()//b fica maiusculo
+            return b.normalize('NFD').replace(/[\u0300-\u036f]/g, "")//e retorna b sem acentos
+        }
+       
+        //função qeu exibe os resultados
+         function exibirResultados(lista){
+            let div=document.getElementById("demo");
+            div.innerHTML="";
+
+            if(lista.length === 0){
+                div.innerHTML = "nao achou";
+                return;
+            }
+            lista.forEach(usuario =>{
+                let p = document.createElement('p');
+                p.innerHTML = `Nome: ${usuario.nome}<br>Idade: ${usuario.idade}<br>Email: ${usuario.email}`;
+                div.appendChild(p);
+            })
+         }
+      
+
+   </script>
+</head>
+<body onload="lerJSON()">
+
+    <h2>Pesquise as informações</h2>
+    <form name="cadastro" id="pesquisar" >
+    <label>Nome:</label>
+    <input type="text" name="nome" id="nome"  ><br>
+    <label>Idade:</label>
+    <input type="number" name="idade" id="idade"><br>
+    <label>Email:</label>
+    <input type="email" name="email" id="email"><br>
+
+    <input type="submit" placeholder="pesquisar" >
+    </form>
+
+    <div id="demo"></div>
+
+    <script>
+        document.getElementById('pesquisar').addEventListener('submit', receberInfos);
+    </script> 
+</body>
+</html>
